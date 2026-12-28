@@ -1,14 +1,16 @@
 package com.hookflow.event;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 public class CreateEventRequest {
 
     @NotBlank(message = "Event type is required")
     private String eventType;
 
-    @NotBlank(message = "Payload is required")
-    private String payload;
+    @NotNull(message = "Payload is required")
+    private JsonNode payload;
 
     public String getEventType() {
         return eventType;
@@ -18,11 +20,11 @@ public class CreateEventRequest {
         this.eventType = eventType;
     }
 
-    public String getPayload() {
+    public JsonNode getPayload() {
         return payload;
     }
 
-    public void setPayload(String payload) {
+    public void setPayload(@NotBlank JsonNode payload) {
         this.payload = payload;
     }
 }
