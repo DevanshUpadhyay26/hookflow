@@ -3,11 +3,7 @@ package com.hookflow.event;
 
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
@@ -24,9 +20,12 @@ public class EventController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Map<String, Object> createEvent(
-            @Valid @RequestBody CreateEventRequest request) {
+            @Valid @RequestBody CreateEventRequest request,
+            @RequestHeader(value = "Idempotency-Key", required = false)
+            String idempotencyKey
+    ) {
 
-        Event event = eventService.createEvent(request);
+        Event event = eventService.createEvent(request, idempotencyKey);
 
         return Map.of(
                 "id", event.getId(),
